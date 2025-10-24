@@ -1,0 +1,48 @@
+# jm aliases
+#
+
+alias ls='exa --color=auto'
+alias ll='exa -al'
+alias l='exa -a'
+alias grep='grep --color=auto'
+alias u='cd ..'
+alias kv='kitty +kitten icat --align left'
+alias n=nvim
+alias e=nvim
+alias pacup='sudo pacman -Syu'
+
+
+# view image in kitty only
+# for some reasons these funcs are :workingnot working
+# kv() { kitty +kitten icat --align left "$1"}
+# kv() { kitty +kitten icat --align left $1}
+# but this one does:
+# view last capture inside kitty
+klast() {
+  latest=$(/bin/ls -t ~/Images/capture/*.png 2>/dev/null | head -n 1)
+  [ -n "$latest" ] && kitty +kitten icat --align left "$latest" || echo "No capture found"
+}
+rlast() {
+  latest=$(ls -t ~/Images/capture/*.png 2>/dev/null | head -n 1)
+  if [ -n "$latest" ]; then
+    chafa "$latest"
+  else
+    echo "No capture found"
+  fi
+}
+
+# view last capture with imv
+iklast() {
+  latest=$(/bin/ls -t ~/Images/capture/*.png 2>/dev/null | head -n 1)
+  [ -n "$latest" ] && imv "$latest" || echo "No capture found"
+}
+# preview clipboard image in kitty
+clipv() {
+  wl-paste --type image/png | kitty +kitten icat --align left
+}
+
+iclipv() {
+  tmpfile=$(mktemp /tmp/clipimg_XXXXXX.png)
+  wl-paste --type image/png >"$tmpfile" && swayimg "$tmpfile"
+  rm -f "$tmpfile"
+}
